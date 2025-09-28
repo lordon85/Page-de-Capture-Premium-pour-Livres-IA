@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livre IA Premium | Transformation Digitale pour Formateurs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6e45e2;
+            --secondary: #88d3ce;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --accent: #ff6b6b;
+            --gradient: linear-gradient(135deg, #6e45e2 0%, #88d3ce 100%);
+            --gradient-dark: linear-gradient(135deg, #4a2cad 0%, #5db8b3 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--light);
+            background-color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Canvas Background Animation */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: var(--gradient-dark);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(110, 69, 226, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(110, 69, 226, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 150px 10% 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(to right, #fff, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .secondary-button {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .secondary-button:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40%;
+            max-width: 600px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-books {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .book {
+            position: absolute;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.7;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Features Section */
+        .section {
+            padding: 100px 10%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(136, 211, 206, 0.3);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 100px 0;
+        }
+
+        .testimonial-slider {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-slide {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 0 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            object-fit: cover;
+            border: 3px solid var(--secondary);
+        }
+
+        .testimonial-quote {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .testimonial-quote::before,
+        .testimonial-quote::after {
+            content: '"';
+            font-size: 2rem;
+            color: var(--secondary);
+            opacity: 0.5;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-role {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Pricing Section */
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.popular {
+            border: 1px solid var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular::after {
+            content: 'POPULAIRE';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .price span {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        .pricing-features {
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .pricing-features li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 100px 10%;
+            background: var(--gradient-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Form Styles */
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 0 2px var(--secondary);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 16px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 15px;
+            border-radius: 50px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(110, 69, 226, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 50px 10% 30px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-50%) translateX(-10px); }
+            100% { transform: translateY(-50%) translateX(0); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-image {
+                width: 50%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 150px;
+                padding-bottom: 50px;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                margin-bottom: 50px;
+            }
+            
+            .hero-image {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                width: 80%;
+                margin: 0 auto;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .cta-button, .secondary-button {
+                width: 100%;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Floating Books Animation */
+        @keyframes floatBook1 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-10px, -20px) rotate(5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes floatBook2 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(15px, -15px) rotate(-3deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes floatBook3 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(5px, 15px) rotate(2deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--gradient);
+            border-radius: 10px;
+            transition: height 0.3s ease;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            display: none;
+        }
+
+        .success-message i {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .success-message h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Counter */
+        .counter {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        .counter span {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo"><i class="fas fa-book-open"></i> LivreIA</a>
+        <nav class="nav-links">
+            <a href="#features">Avantages</a>
+            <a href="#testimonials">Témoignages</a>
+            <a href="#pricing">Offres</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+        <button class="cta-button open-form">Réserver un appel</button>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Transformez votre expertise en livre IA premium</h1>
+            <p>Des livres intelligents, magnifiquement conçus pour établir votre autorité et convertir vos lecteurs en clients.</p>
+            <div class="hero-buttons">
+                <button class="cta-button open-form">Démarrer mon projet</button>
+                <button class="secondary-button" id="watch-video"><i class="fas fa-play"></i> Voir la démo</button>
+            </div>
+            <div class="counter">
+                <span id="projects-counter">7</span>/10 projets acceptés cette semaine
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Livre IA Premium" style="width: 100%; border-radius: 10px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);">
+        </div>
+        
+        <!-- Floating Books -->
+        <div class="floating-books">
+            <div class="book" style="width: 120px; height: 160px; top: 20%; left: 10%; background-image: url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'); animation: floatBook1 8s ease-in-out infinite;"></div>
+            <div class="book" style="width: 150px; height: 200px; top: 60%; left: 5%; background-image: url('https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'); animation: floatBook2 10s ease-in-out infinite;"></div>
+            <div class="book" style="width: 100px; height: 140px; top: 30%; right: 15%; background-image: url('https://images.unsplash.com/photo-1531346878377-a5be20888e57?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'); animation: floatBook3 9s ease-in-out infinite;"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="section-title">
+            <h2>Pourquoi choisir nos livres IA ?</h2>
+            <p>Nous combinons intelligence artificielle et design expert pour créer des livres qui renforcent votre crédibilité et convertissent vos lecteurs.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                <h3>Contenu optimisé par IA</h3>
+                <p>Notre IA analyse votre expertise pour créer un contenu structuré, engageant et parfaitement adapté à votre audience cible.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
+                <h3>Design premium</h3>
+                <p>Des mises en page professionnelles qui reflètent votre branding et créent une expérience de lecture mémorable.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Conversion maximale</h3>
+                <p>Stratégies intégrées pour transformer vos lecteurs en clients, avec des call-to-actions optimisés et des tunnels de vente intelligents.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-stopwatch"></i></div>
+                <h3>Gain de temps radical</h3>
+                <p>Oubliez les mois de travail - nous livrons un livre prêt à publier en quelques jours seulement.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-cogs"></i></div>
+                <h3>Personnalisation avancée</h3>
+                <p>Chaque livre est unique, avec votre style, votre voix et vos spécificités métiers intégrées.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Exclusivité garantie</h3>
+                <p>Votre contenu reste 100% le vôtre, avec une protection contre le plagiat et des droits d'auteur sécurisés.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="section-title">
+            <h2>Ils nous ont fait confiance</h2>
+            <p>Découvrez ce que disent les formateurs qui ont transformé leur expertise avec nos livres IA premium.</p>
+        </div>
+        <div class="testimonial-slider">
+            <div class="testimonial-slide">
+                <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Marie D." class="testimonial-avatar">
+                <p class="testimonial-quote">Grâce à LivreIA, j'ai pu publier mon premier livre en seulement 2 semaines. Les résultats ont dépassé mes attentes avec 3x plus de leads qualifiés.</p>
+                <h4 class="testimonial-author">Marie D.</h4>
+                <p class="testimonial-role">Formatrice en développement personnel</p>
+            </div>
+            <div class="testimonial-slide">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Pierre L." class="testimonial-avatar">
+                <p class="testimonial-quote">Le design professionnel a complètement changé la perception de mon expertise. Mes clients me voient maintenant comme une référence incontournable.</p>
+                <h4 class="testimonial-author">Pierre L.</h4>
+                <p class="testimonial-role">Consultant en stratégie digitale</p>
+            </div>
+            <div class="testimonial-slide">
+                <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sophie M." class="testimonial-avatar">
+                <p class="testimonial-quote">L'IA a identifié des angles que je n'avais pas envisagés, enrichissant considérablement mon contenu. Un vrai partenariat créatif.</p>
+                <h4 class="testimonial-author">Sophie M.</h4>
+                <p class="testimonial-role">Experte en leadership féminin</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+        <div class="section-title">
+            <h2>Nos offres premium</h2>
+            <p>Choisissez le package qui correspond à vos ambitions et à votre niveau d'expertise.</p>
+        </div>
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3>Essentiel</h3>
+                <div class="price">€1,497 <span>/ livre</span></div>
+                <ul class="pricing-features">
+                    <li>Livre numérique optimisé IA (100-150 pages)</li>
+                    <li>3 designs de couverture premium</li>
+                    <li>Structure de contenu IA</li>
+                    <li>1 round de révisions</li>
+                    <li>Format PDF interactif</li>
+                    <li>Délai : 2 semaines</li>
+                </ul>
+                <button class="cta-button open-form">Choisir cette offre</button>
+            </div>
+            <div class="pricing-card popular">
+                <h3>Signature</h3>
+                <div class="price">€2,997 <span>/ livre</span></div>
+                <ul class="pricing-features">
+                    <li>Tout inclus dans Essentiel +</li>
+                    <li>Livre augmenté (150-250 pages)</li>
+                    <li>5 designs de couverture exclusifs</li>
+                    <li>Optimisation SEO avancée</li>
+                    <li>3 rounds de révisions</li>
+                    <li>Version imprimable professionnelle</li>
+                    <li>Délai : 3 semaines</li>
+                </ul>
+                <button class="cta-button open-form">Choisir cette offre</button>
+            </div>
+            <div class="pricing-card">
+                <h3>Elite</h3>
+                <div class="price">€4,997 <span>/ livre</span></div>
+                <ul class="pricing-features">
+                    <li>Tout inclus dans Signature +</li>
+                    <li>Œuvre complète (250-400 pages)</li>
+                    <li>Design sur-mesure par notre directeur artistique</li>
+                    <li>Funnel de vente intégré</li>
+                    <li>Illustrations personnalisées</li>
+                    <li>Version audio générée par IA</li>
+                    <li>Délai : 4 semaines</li>
+                </ul>
+                <button class="cta-button open-form">Choisir cette offre</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+        <div class="section-title">
+            <h2>Questions fréquentes</h2>
+            <p>Trouvez des réponses aux questions les plus courantes sur notre processus.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Combien de temps prend le processus ?</h3>
+                <p>De 2 à 4 semaines selon le package choisi. Nous travaillons en sprint créatif pour livrer rapidement sans compromis sur la qualité.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Dois-je fournir tout le contenu ?</h3>
+                <p>Non. Notre IA peut générer du contenu à partir de vos notes, enregistrements ou même interviews. Nous affinons ensuite avec vous.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Quels formats recevrai-je ?</h3>
+                <p>PDF interactif, version imprimable (print-ready), EPUB et version web responsive. Option audio disponible avec le package Elite.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Puis-je utiliser le livre pour mon business ?</h3>
+                <p>Absolument. Vous conservez 100% des droits et pouvez l'utiliser comme lead magnet, produit d'entrée ou même livre premium.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Comment se passent les révisions ?</h3>
+                <p>Nous travaillons sur une plateforme collaborative où vous pouvez commenter chaque section en temps réel pour des itérations rapides.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Proposez-vous un accompagnement ?</h3>
+                <p>Oui, nous offrons un coaching stratégique pour maximiser l'impact de votre livre dans votre écosystème (options supplémentaires).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <h2>Prêt à transformer votre expertise en livre IA premium ?</h2>
+        <p>Réservez un appel découverte pour discuter de votre projet et recevoir un extrait personnalisé gratuit.</p>
+        
+        <div class="form-container">
+            <form id="lead-form">
+                <div class="form-group">
+                    <label for="name">Votre nom</label>
+                    <input type="text" id="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Votre email professionnel</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="domain">Votre domaine d'expertise</label>
+                    <input type="text" id="domain" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="level">Niveau d'expérience avec l'IA <span class="tooltip"><i class="fas fa-info-circle"></i><span class="tooltiptext">Nous adaptons notre approche selon votre familiarité avec les outils IA</span></span></label>
+                    <select id="level" class="form-control form-select" required>
+                        <option value="" disabled selected>Sélectionnez</option>
+                        <option value="beginner">Débutant</option>
+                        <option value="intermediate">Intermédiaire</option>
+                        <option value="expert">Expert</option>
+                    </select>
+                </div>
+                <button type="submit" class="form-submit">Réserver un appel découverte <i class="fas fa-arrow-right"></i></button>
+            </form>
+            
+            <div class="success-message" id="success-message">
+                <i class="fas fa-check-circle"></i>
+                <h3>Merci pour votre demande !</h3>
+                <p>Nous avons bien reçu votre inscription et vous contactons dans les 24 heures pour planifier votre appel découverte.</p>
+                <p>En attendant, consultez votre boîte mail pour recevoir votre extrait personnalisé.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#features">Avantages</a>
+            <a href="#testimonials">Témoignages</a>
+            <a href="#pricing">Offres</a>
+            <a href="#faq">FAQ</a>
+            <a href="#" class="open-form">Contact</a>
+        </div>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <p class="copyright">Réalisé en tout Ambition♣️par Sylvestre koffi FAMBO♦️sur Systeme.io🔵© LORDON BUILD DESIGN 2025. Tous droits réservés.</p>
+    </footer>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-icon"><i class="fas fa-book"></i></div>
+        <div class="notification-content">
+            <strong>Nouvelle réservation !</strong>
+            <p>📚 Marc vient de réserver un créneau pour son livre IA</p>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div class="modal" id="video-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div style="padding:56.25% 0 0 0;position:relative;">
+                <iframe src="https://player.vimeo.com/video/820947894?h=6b5d9a3e2f&autoplay=1&title=0&byline=0&portrait=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="booking-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 style="margin-bottom: 20px;">Réserver votre appel découverte</h2>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="booking-name">Votre nom</label>
+                    <input type="text" id="booking-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="booking-email">Votre email</label>
+                    <input type="email" id="booking-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="booking-phone">Téléphone (optionnel)</label>
+                    <input type="tel" id="booking-phone" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="booking-date">Date préférée</label>
+                    <input type="date" id="booking-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="booking-time">Créneau horaire</label>
+                    <select id="booking-time" class="form-control form-select" required>
+                        <option value="" disabled selected>Sélectionnez</option>
+                        <option value="9-11">9h - 11h</option>
+                        <option value="11-13">11h - 13h</option>
+                        <option value="14-16">14h - 16h</option>
+                        <option value="16-18">16h - 18h</option>
+                    </select>
+                </div>
+                <button type="submit" class="form-submit">Confirmer la réservation <i class="fas fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script>
+        // Initialize Particles.js
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#ffffff"
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    }
+                },
+                "opacity": {
+                    "value": 0.3,
+                    "random": false,
+                    "anim": {
+                        "enable": false,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false,
+                        "speed": 40,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#6e45e2",
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "grab"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 140,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils.toArray(".feature-card").forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                opacity: 0,
+                y: 50,
+                duration: 0.8,
+                delay: i * 0.1
+            });
+        });
+
+        // Show progress bar on scroll
+        window.addEventListener("scroll", function() {
+            const progressContainer = document.querySelector(".progress-container");
+            const scrollTotal = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollProgress = (window.scrollY / scrollTotal) * 100;
+            
+            document.getElementById("progress-bar").style.height = scrollProgress + "%";
+            
+            if (window.scrollY > 300) {
+                progressContainer.style.display = "block";
+            } else {
+                progressContainer.style.display = "none";
+            }
+        });
+
+        // Modal functionality
+        const videoModal = document.getElementById("video-modal");
+        const bookingModal = document.getElementById("booking-modal");
+        const openFormButtons = document.querySelectorAll(".open-form");
+        const watchVideoButton = document.getElementById("watch-video");
+        const closeModals = document.querySelectorAll(".close-modal");
+
+        openFormButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                bookingModal.classList.add("active");
+                document.body.style.overflow = "hidden";
+            });
+        });
+
+        watchVideoButton.addEventListener("click", () => {
+            videoModal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        });
+
+        closeModals.forEach(close => {
+            close.addEventListener("click", () => {
+                videoModal.classList.remove("active");
+                bookingModal.classList.remove("active");
+                document.body.style.overflow = "auto";
+            });
+        });
+
+        window.addEventListener("click", (e) => {
+            if (e.target === videoModal) {
+                videoModal.classList.remove("active");
+                document.body.style.overflow = "auto";
+            }
+            if (e.target === bookingModal) {
+                bookingModal.classList.remove("active");
+                document.body.style.overflow = "auto";
+            }
+        });
+
+        // Form submission
+        const leadForm = document.getElementById("lead-form");
+        const bookingForm = document.getElementById("booking-form");
+        const successMessage = document.getElementById("success-message");
+        const notification = document.getElementById("notification");
+
+        leadForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const domain = document.getElementById("domain").value;
+            const level = document.getElementById("level").value;
+            
+            if (!name || !email || !domain || !level) {
+                alert("Veuillez remplir tous les champs requis.");
+                return;
+            }
+            
+            // Simulate form submission
+            setTimeout(() => {
+                leadForm.style.display = "none";
+                successMessage.style.display = "block";
+                
+                // Show notification
+                setTimeout(() => {
+                    notification.classList.add("show");
+                    
+                    // Hide notification after 5 seconds
+                    setTimeout(() => {
+                        notification.classList.remove("show");
+                    }, 5000);
+                }, 1000);
+                
+                // Update counter
+                const counter = document.getElementById("projects-counter");
+                let count = parseInt(counter.textContent);
+                if (count < 10) {
+                    count++;
+                    counter.textContent = count;
+                }
+            }, 1000);
+        });
+
+        bookingForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            const name = document.getElementById("booking-name").value;
+            const email = document.getElementById("booking-email").value;
+            const date = document.getElementById("booking-date").value;
+            const time = document.getElementById("booking-time").value;
+            
+            if (!name || !email || !date || !time) {
+                alert("Veuillez remplir tous les champs requis.");
+                return;
+            }
+            
+            // Simulate form submission
+            setTimeout(() => {
+                bookingModal.classList.remove("active");
+                document.body.style.overflow = "auto";
+                
+                // Show success message in main form
+                leadForm.style.display = "none";
+                successMessage.style.display = "block";
+                
+                // Show notification
+                setTimeout(() => {
+                    notification.classList.add("show");
+                    
+                    // Hide notification after 5 seconds
+                    setTimeout(() => {
+                        notification.classList.remove("show");
+                    }, 5000);
+                }, 1000);
+                
+                // Update counter
+                const counter = document.getElementById("projects-counter");
+                let count = parseInt(counter.textContent);
+                if (count < 10) {
+                    count++;
+                    counter.textContent = count;
+                }
+            }, 1000);
+        });
+
+        // Random notifications
+        function showRandomNotification() {
+            const names = ["Lionel", "Sophie", "Marc", "Julie", "Thomas", "Emilie"];
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            
+            document.querySelector(".notification-content strong").textContent = "Nouvelle réservation !";
+            document.querySelector(".notification-content p").textContent = `📚 ${randomName} vient de réserver un créneau pour son livre IA`;
+            
+            setTimeout(() => {
+                notification.classList.add("show");
+                
+                setTimeout(() => {
+                    notification.classList.remove("show");
+                }, 5000);
+            }, Math.random() * 20000 + 10000); // Between 10-30 seconds
+        }
+
+        // Show first notification after 15 seconds
+        setTimeout(() => {
+            showRandomNotification();
+            
+            // Then show periodically
+            setInterval(showRandomNotification, 30000); // Every 30 seconds
+        }, 15000);
+
+        // Testimonial slider
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll(".testimonial-slide");
+
+        function showTestimonial(index) {
+            testimonials.forEach((testimonial, i) => {
+                testimonial.style.opacity = i === index ? "1" : "0";
+                testimonial.style.position = i === index ? "relative" : "absolute";
+            });
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }
+
+        // Initialize
+        showTestimonial(0);
+        setInterval(nextTestimonial, 5000);
+    </script>
+</body>
+</html>
